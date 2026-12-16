@@ -35,6 +35,19 @@ public class Product {
                 ProductStatus.DRAFT);
     }
 
+    public static Product restore(
+            ProductId id,
+            String name,
+            String description,
+            CategoryId categoryId,
+            ProductStatus status){
+        return new Product(id,
+                name,
+                description,
+                categoryId,
+                status);
+    }
+
     public void rename(String newName){
         validateRequiredText(newName, "name");
         if(newName.equals(this.name)){

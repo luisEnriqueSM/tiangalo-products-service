@@ -349,4 +349,198 @@ public class ProductTest {
                 .hasMessage("Cannot deactivate this product");
         assertThat(product.getStatus()).isEqualTo(ProductStatus.DRAFT);
     }
+
+    @Test
+    void restoreShouldRestoreActiveProduct(){
+        ProductId productId = ProductId.newId();
+        String name = "Smart TV";
+        String description = "55 inches TV";
+        CategoryId categoryId = CategoryId.newId();
+        Product product = Product.restore(
+                productId,
+                name,
+                description,
+                categoryId,
+                ProductStatus.ACTIVE
+        );
+        assertThat(product).isNotNull();
+        assertThat(product.getId()).isEqualTo(productId);
+        assertThat(product.getName()).isEqualTo(name);
+        assertThat(product.getDescription()).isEqualTo(description);
+        assertThat(product.getCategoryId()).isEqualTo(categoryId);
+        assertThat(product.getStatus()).isEqualTo(ProductStatus.ACTIVE);
+    }
+
+    @Test
+    void restoreShouldRestoreInactiveProduct(){
+        ProductId productId = ProductId.newId();
+        String name = "Smart TV";
+        String description = "55 inches TV";
+        CategoryId categoryId = CategoryId.newId();
+        Product product = Product.restore(
+                productId,
+                name,
+                description,
+                categoryId,
+                ProductStatus.INACTIVE
+        );
+        assertThat(product).isNotNull();
+        assertThat(product.getId()).isEqualTo(productId);
+        assertThat(product.getName()).isEqualTo(name);
+        assertThat(product.getDescription()).isEqualTo(description);
+        assertThat(product.getCategoryId()).isEqualTo(categoryId);
+        assertThat(product.getStatus()).isEqualTo(ProductStatus.INACTIVE);
+    }
+
+    @Test
+    void restoreShouldRestoreDraftProduct(){
+        ProductId productId = ProductId.newId();
+        String name = "Smart TV";
+        String description = "55 inches TV";
+        CategoryId categoryId = CategoryId.newId();
+        Product product = Product.restore(
+                productId,
+                name,
+                description,
+                categoryId,
+                ProductStatus.DRAFT
+        );
+        assertThat(product).isNotNull();
+        assertThat(product.getId()).isEqualTo(productId);
+        assertThat(product.getName()).isEqualTo(name);
+        assertThat(product.getDescription()).isEqualTo(description);
+        assertThat(product.getCategoryId()).isEqualTo(categoryId);
+        assertThat(product.getStatus()).isEqualTo(ProductStatus.DRAFT);
+    }
+
+    @Test
+    void restoreShouldRejectNullProductId(){
+        String name = "Smart TV";
+        String description = "55 inches TV";
+        CategoryId categoryId = CategoryId.newId();
+        assertThatThrownBy(() -> Product.restore(
+                null,
+                name,
+                description,
+                categoryId,
+                ProductStatus.ACTIVE))
+                .hasMessage("ProductId is required");
+    }
+
+    @Test
+    void restoreShouldRejectBlankName(){
+        ProductId productId = ProductId.newId();
+        String name = "";
+        String description = "55 inches TV";
+        CategoryId categoryId = CategoryId.newId();
+        assertThatThrownBy(() -> Product.restore(
+                productId,
+                name,
+                description,
+                categoryId,
+                ProductStatus.ACTIVE))
+                .hasMessage("name is required");
+    }
+
+    @Test
+    void restoreShouldRejectNullName(){
+        ProductId productId = ProductId.newId();
+        String description = "55 inches TV";
+        CategoryId categoryId = CategoryId.newId();
+        assertThatThrownBy(() -> Product.restore(
+                productId,
+                null,
+                description,
+                categoryId,
+                ProductStatus.ACTIVE))
+                .hasMessage("name is required");
+    }
+
+    @Test
+    void restoreShouldRejectSpaceName(){
+        ProductId productId = ProductId.newId();
+        String name = "     ";
+        String description = "55 inches TV";
+        CategoryId categoryId = CategoryId.newId();
+        assertThatThrownBy(() -> Product.restore(
+                productId,
+                name,
+                description,
+                categoryId,
+                ProductStatus.ACTIVE))
+                .hasMessage("name is required");
+    }
+
+    @Test
+    void restoreShouldRejectBlankDescription(){
+        ProductId productId = ProductId.newId();
+        String name = "Smart TV";
+        String description = "";
+        CategoryId categoryId = CategoryId.newId();
+        assertThatThrownBy(() -> Product.restore(
+                productId,
+                name,
+                description,
+                categoryId,
+                ProductStatus.ACTIVE))
+                .hasMessage("description is required");
+    }
+
+    @Test
+    void restoreShouldRejectNullDescription(){
+        ProductId productId = ProductId.newId();
+        String name = "Smart TV";
+        CategoryId categoryId = CategoryId.newId();
+        assertThatThrownBy(() -> Product.restore(
+                productId,
+                name,
+                null,
+                categoryId,
+                ProductStatus.ACTIVE))
+                .hasMessage("description is required");
+    }
+
+    @Test
+    void restoreShouldRejectSpaceDescription(){
+        ProductId productId = ProductId.newId();
+        String name = "Smart TV";
+        String description = "     ";
+        CategoryId categoryId = CategoryId.newId();
+        assertThatThrownBy(() -> Product.restore(
+                productId,
+                name,
+                description,
+                categoryId,
+                ProductStatus.ACTIVE))
+                .hasMessage("description is required");
+    }
+
+    @Test
+    void restoreShouldRejectNullCategoryId(){
+        ProductId productId = ProductId.newId();
+        String name = "Smart TV";
+        String description = "55 inches TV";
+        assertThatThrownBy(() -> Product.restore(
+                productId,
+                name,
+                description,
+                null,
+                ProductStatus.ACTIVE))
+                .hasMessage("CategoryId is required");
+    }
+
+    @Test
+    void restoreShouldRejectNullProductStatus(){
+        ProductId productId = ProductId.newId();
+        String name = "Smart TV";
+        String description = "55 inches TV";
+        CategoryId categoryId = CategoryId.newId();
+        assertThatThrownBy(() -> Product.restore(
+                productId,
+                name,
+                description,
+                categoryId,
+                null))
+                .hasMessage("ProductStatus is required");
+    }
 }
