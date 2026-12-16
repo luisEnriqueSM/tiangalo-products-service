@@ -24,7 +24,7 @@ public class ProductPersistenceMapper {
                 product.getId().id(),
                 product.getName(),
                 product.getDescription(),
-                product.getCategoryId().uuid(),
+                product.getCategoryId().id(),
                 product.getStatus()
         );
     }

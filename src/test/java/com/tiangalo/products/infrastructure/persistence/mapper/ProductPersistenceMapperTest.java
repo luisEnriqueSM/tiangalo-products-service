@@ -59,7 +59,7 @@ public class ProductPersistenceMapperTest {
         assertThat(entity.getId()).isEqualTo(product.getId().id());
         assertThat(entity.getName()).isEqualTo(name);
         assertThat(entity.getDescription()).isEqualTo(description);
-        assertThat(entity.getCategoryId()).isEqualTo(categoryId.uuid());
+        assertThat(entity.getCategoryId()).isEqualTo(categoryId.id());
         assertThat(entity.getStatus()).isEqualTo(ProductStatus.ACTIVE);
     }
 
@@ -79,7 +79,7 @@ public class ProductPersistenceMapperTest {
         assertThat(entity.getId()).isEqualTo(product.getId().id());
         assertThat(entity.getName()).isEqualTo(name);
         assertThat(entity.getDescription()).isEqualTo(description);
-        assertThat(entity.getCategoryId()).isEqualTo(categoryId.uuid());
+        assertThat(entity.getCategoryId()).isEqualTo(categoryId.id());
         assertThat(entity.getStatus()).isEqualTo(ProductStatus.ACTIVE);
 
         Product restoredProduct = mapper.toDomain(entity);

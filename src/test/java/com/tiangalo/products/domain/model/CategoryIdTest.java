@@ -14,7 +14,7 @@ public class CategoryIdTest {
         CategoryId categoryId = new CategoryId(uuid);
 
         assertNotNull(categoryId);
-        assertEquals(uuid, categoryId.uuid());
+        assertEquals(uuid, categoryId.id());
     }
 
     @Test
