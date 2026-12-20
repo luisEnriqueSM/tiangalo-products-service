@@ -1,4 +1,5 @@
 package com.tiangalo.products.application.query;
+import com.tiangalo.products.application.exception.InvalidSearchQueryException;
 import com.tiangalo.products.domain.model.CategoryId;
 import com.tiangalo.products.domain.model.ProductStatus;
 import org.junit.jupiter.api.Test;
@@ -31,7 +32,7 @@ public class SearchProductsQueryTest {
         Integer page = -1;
         Integer pageSize = 10;
         assertThatThrownBy(() -> new SearchProductsQuery(text, categoryId, status, page, pageSize))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidSearchQueryException.class)
                 .hasMessage("page must be greater than or equal to 0");
     }
 
@@ -43,7 +44,7 @@ public class SearchProductsQueryTest {
         Integer page = 1;
         Integer pageSize = 0;
         assertThatThrownBy(() -> new SearchProductsQuery(text, categoryId, status, page, pageSize))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidSearchQueryException.class)
                 .hasMessage("pageSize must be greater than 0");
     }
 
@@ -55,7 +56,7 @@ public class SearchProductsQueryTest {
         Integer page = 1;
         Integer pageSize = 51;
         assertThatThrownBy(() -> new SearchProductsQuery(text, categoryId, status, page, pageSize))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidSearchQueryException.class)
                 .hasMessage("pageSize must be at most 50");
     }
 
