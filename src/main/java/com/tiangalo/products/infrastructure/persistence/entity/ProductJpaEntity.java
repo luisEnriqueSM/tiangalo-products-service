@@ -22,7 +22,7 @@ public class ProductJpaEntity {
     private UUID categoryId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false)
+    @Column(name = "status", nullable = false, length = 8)
     private ProductStatus status;
 
     protected ProductJpaEntity() {}
