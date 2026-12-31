@@ -1,5 +1,6 @@
 package com.tiangalo.products.domain.model;
 
+import com.tiangalo.products.domain.exception.InvalidCategoryNameException;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -22,21 +23,21 @@ public class CategoryTest {
     @Test
     void createShouldRejectNullName(){
         assertThatThrownBy(() -> Category.create(null))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidCategoryNameException.class)
                 .hasMessage("name is required");
     }
 
     @Test
     void createShouldRejectBlankName(){
         assertThatThrownBy(() -> Category.create(""))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidCategoryNameException.class)
                 .hasMessage("name is required");
     }
 
     @Test
     void createShouldRejectWhitespaceName(){
         assertThatThrownBy(() -> Category.create("    "))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidCategoryNameException.class)
                 .hasMessage("name is required");
     }
 

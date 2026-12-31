@@ -1,6 +1,8 @@
 package com.tiangalo.products.application.service;
 
+import com.tiangalo.products.application.exception.CategoryAlreadyExistsException;
 import com.tiangalo.products.application.port.out.CategoryRepositoryPort;
+import com.tiangalo.products.domain.exception.InvalidCategoryNameException;
 import com.tiangalo.products.domain.model.Category;
 import com.tiangalo.products.domain.model.CategoryId;
 import org.junit.jupiter.api.BeforeEach;
@@ -43,7 +45,7 @@ class CreateCategoryServiceTest {
         String name = "Smart TV";
         when(categoryRepositoryPort.existsByName(name)).thenReturn(true);
         assertThatThrownBy(() -> createCategoryService.create(name))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(CategoryAlreadyExistsException.class)
                 .hasMessage("Category already exists");
         verify(categoryRepositoryPort, times(1)).existsByName(name);
         verify(categoryRepositoryPort, never()).save(any(Category.class));
@@ -53,10 +55,10 @@ class CreateCategoryServiceTest {
     void createShouldRejectInvalidName(){
         String name = "  ";
         assertThatThrownBy(() -> createCategoryService.create(null))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidCategoryNameException.class)
                 .hasMessage("name is required");
         assertThatThrownBy(() -> createCategoryService.create(name))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidCategoryNameException.class)
                 .hasMessage("name is required");
         verifyNoInteractions(categoryRepositoryPort);
     }

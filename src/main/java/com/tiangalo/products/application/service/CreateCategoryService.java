@@ -1,5 +1,6 @@
 package com.tiangalo.products.application.service;
 
+import com.tiangalo.products.application.exception.CategoryAlreadyExistsException;
 import com.tiangalo.products.application.port.in.CreateCategoryUseCase;
 import com.tiangalo.products.application.port.out.CategoryRepositoryPort;
 import com.tiangalo.products.domain.model.Category;
@@ -17,7 +18,7 @@ public class CreateCategoryService implements CreateCategoryUseCase {
     public CategoryId create(String name) {
         Category category = Category.create(name);
         if(categoryRepositoryPort.existsByName(name)){
-            throw new IllegalArgumentException("Category already exists");
+            throw new CategoryAlreadyExistsException("Category already exists");
         }
         categoryRepositoryPort.save(category);
         return category.getId();
